@@ -129,13 +129,13 @@ void main() {
 ```
 The following shader code will be used for Windows DirectX.
 ```hlsl
-sampler2D origin : register(s0); // The first texture sampler. The index specified in register(s#) must match the declared index in the ShaderDeclaration.
-float mami : register(c0); // The declared strength parameter. The index specified in register(c#) must match the declared index in the ShaderDeclaration.
+sampler2D baseImg : register(s0); // The first texture sampler. The index specified in register(s#) must match the declared index in the ShaderDeclaration.
+float strength : register(c0); // The declared strength parameter. The index specified in register(c#) must match the declared index in the ShaderDeclaration.
 
 void main(in float2 pos0 : TEXCOORD0, in float2 pos1 : TEXCOORD1, in float2 pixcoord : VPOS, in float4 jsl_vertexColor : COLOR0, out float4 color : COLOR0) {
-    float4 img = tex2D(origin, pos0);
-    float imgR = tex2D(origin, pos0 + float2(0.02, 0.0) * mami).r;
-    float imgB = tex2D(origin, pos0 + float2(-0.02, 0.0) * mami).b;
+    float4 img = tex2D(baseImg, pos0);
+    float imgR = tex2D(baseImg, pos0 + float2(0.02, 0.0) * strength).r;
+    float imgB = tex2D(baseImg, pos0 + float2(-0.02, 0.0) * strength).b;
 
     color = float4(imgR, img.g, imgB, img.a);
 }
