@@ -11,10 +11,11 @@ public final class CustomShaderUsageExample extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        final StackPane root = new StackPane();
-        root.getChildren().add(new Circle(100, 100, 100, Color.ORANGE));
+        final StackPane root = new StackPane(new Circle(100, 100, 100, Color.WHITE));
+        root.setBackground(new Background(new BackgroundFill(Color.BLACK, null, null)));
 
-        root.setEffect(new CustomShaderEffect(1)); // This is where the custom effect is applied, which will be defined later.
+        // This is where the custom effect is applied, which will be defined later.
+        root.setEffect(new CustomShaderEffect(1));
 
         primaryStage.setScene(new Scene(root, 800, 600));
         primaryStage.show();
@@ -91,7 +92,7 @@ public final class CustomShaderEffectPeer extends ShaderEffectPeer<CustomShaderE
     }
 }
 ```
-The following shader code will be used for OpenGL. This shader will be used on Linux and MacOS (There is currently no Metal backend).
+The following shader code will be used for OpenGL. This shader will be used on Linux and macOS (there is currently no Metal backend).
 ```glsl
 #ifdef GL_ES // This definition block is used by every JavaFX shader. This may be copied to allow for further compatibility.
 #extension GL_OES_standard_derivatives: enable
@@ -119,7 +120,7 @@ void main() {
     // JavaFX uses this calculation to get the correct pixel coordinates.
     // (For this shader, this is not needed, but it is included for completeness.)
     vec2 pixcoord = vec2(gl_FragCoord.x - jsl_pixCoordOffset.x, ((jsl_pixCoordOffset.z - gl_FragCoord.y) * jsl_pixCoordOffset.w) - jsl_pixCoordOffset.y);
-    // For this example, we shift some color channels by a variable amount.
+    // For this example, the shader will shift some color channels by a variable amount.
     vec4 img = texture2D(botImg, texCoord0);
     float imgR = texture2D(baseImg, texCoord0 + vec2(0.02, 0.0) * strength).r;
     float imgB = texture2D(baseImg, texCoord0 + vec2(-0.02, 0.0) * strength).b;
