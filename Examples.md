@@ -147,3 +147,8 @@ The following command can be used to compile the shader into an .obj file:
 ```
 fxc.exe /nologo /T ps_3_0 /Fo CustomShader.obj CustomShader.hlsl
 ```
+The resulting effect on the white circle looks like this:
+
+![CustomShaderResult](https://user-images.githubusercontent.com/67922585/210113816-aecf27f8-d014-4948-86e6-53c5735d4396.png)
+
+Note: When resizing the stage, the red and blue parts move jerkily. The reason for this and how to prevent it will be covered in a subsequent section.
