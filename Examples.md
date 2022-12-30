@@ -27,7 +27,7 @@ For this example, we will inherit the class [OneSamplerEffect](src/main/java/de/
 
 Every effect must be annotated with `@EffectDependencies`.
 Effect peers in JavaFX are used to update the shader object for every instance of the effect.
-Therefor, the JFXShader library needs to know which peers to use for the effect.
+Therefore, the JFXShader library needs to know which peers to use for the effect.
 
 The effect has a custom parameter *strength* that can be used later in the OpenGL and DirectX shader files.
 ```java
@@ -59,6 +59,7 @@ public final class CustomShaderEffect extends OneSamplerEffect {
 ```
 Every effect peer must be annotated with `@EffectPeer` and must have a unique ID. 
 _(The built-in effects of JavaFX also have a unique ID, like "ColorAdjust" or "SepiaTone".)_
+The ShaderEffectPeer provides the shader sources and updates the shader constants according to the ShaderEffect.
 ```java
 ...
 import com.sun.prism.ps.Shader;
