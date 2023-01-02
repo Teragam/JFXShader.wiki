@@ -113,7 +113,7 @@ precision mediump int;
 // Note: The vertex shader is handled by JavaFX and is not customizable.
 varying vec2 texCoord0; // The texture coordinate for the first texture sampler.
 uniform vec4 jsl_pixCoordOffset; // This offset will be set by JavaFX and may be discarded if not needed.
-uniform sampler2D botImg; // The first texture sampler. The name must match the declared name in the ShaderDeclaration.
+uniform sampler2D baseImg; // The first texture sampler. The name must match the declared name in the ShaderDeclaration.
 uniform float strength; // The declared strength parameter. The name must match the declared name in the ShaderDeclaration.
 
 void main() {
@@ -122,7 +122,7 @@ void main() {
     // (For this shader, this is not needed, but it is included for completeness.)
     vec2 pixcoord = vec2(gl_FragCoord.x - jsl_pixCoordOffset.x, ((jsl_pixCoordOffset.z - gl_FragCoord.y) * jsl_pixCoordOffset.w) - jsl_pixCoordOffset.y);
     // For this example, the shader will shift some color channels by a variable amount.
-    vec4 img = texture2D(botImg, texCoord0);
+    vec4 img = texture2D(baseImg, texCoord0);
     float imgR = texture2D(baseImg, texCoord0 + vec2(0.02, 0.0) * strength).r;
     float imgB = texture2D(baseImg, texCoord0 + vec2(-0.02, 0.0) * strength).b;
 
