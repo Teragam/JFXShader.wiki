@@ -1,13 +1,19 @@
 # Basic example on how to use a custom EffectShader.
 
+This example requires a **non-modular** JavaFX project and may have the following entry point:
+```java
+public final class EntryPoint {
+
+    public static void main(String[] args) {
+        Application.launch(CustomShaderUsageExample.class, args);
+    }
+}
+```
+
 The following example will be used to start a simple JavaFX application with a circle at the center.
 Note that the custom effect gets applied on the *root* StackPane (The effect can be applied to any node).
 ```java
 public final class CustomShaderUsageExample extends Application {
-
-    public static void main(String[] args) {
-        Application.launch(args);
-    }
 
     @Override
     public void start(Stage primaryStage) throws Exception {
