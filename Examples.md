@@ -1,10 +1,12 @@
 # Basic example on how to use a custom EffectShader.
 
-This example requires a **non-modular** JavaFX project and may have the following entry point:
+This example requires a JavaFX project and may have the following entry point:
 ```java
 public final class EntryPoint {
 
     public static void main(String[] args) {
+        // Only for modular JavaFX applications, ignore otherwise.
+        JFXShaderModule.setup();
         Application.launch(CustomShaderUsageExample.class, args);
     }
 }
@@ -22,7 +24,7 @@ public final class CustomShaderUsageExample extends Application {
 
         // This is where the custom effect is applied, which will be implemented later.
         final CustomShaderEffect effect = new CustomShaderEffect(1);
-        root.setEffect(effect);
+        root.setEffect(effect.getFXEffect());
 
         primaryStage.setScene(new Scene(root, 800, 600));
         primaryStage.show();
