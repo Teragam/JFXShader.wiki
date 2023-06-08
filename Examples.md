@@ -31,8 +31,8 @@ public final class CustomShaderUsageExample extends Application {
     }
 }
 ```
-To define a custom Effect, the new class must inherit from [ShaderEffect](src/main/java/de/teragam/jfxshader/ShaderEffect.java).
-For this example, we will inherit the class [OneSamplerEffect](src/main/java/de/teragam/jfxshader/OneSamplerEffect.java) as it already provides the `setInput` functionality to chain multiple effects. This is the case for almost every built-in JavaFX effect.
+To define a custom Effect, the new class must inherit from [ShaderEffect](src/main/java/de/teragam/jfxshader/effect/ShaderEffect.java).
+For this example, we will inherit the class [OneSamplerEffect](src/main/java/de/teragam/jfxshader/effect/OneSamplerEffect.java) as it already provides the `setInput` functionality to chain multiple effects. This is the case for almost every built-in JavaFX effect.
 
 Every effect must be annotated with `@EffectDependencies`.
 Effect peers in JavaFX are used to update the shader object for every instance of the effect.
