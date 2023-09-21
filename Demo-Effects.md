@@ -9,10 +9,15 @@ https://github.com/Teragam/JFXShader/assets/67922585/b0ab2a66-785c-44e6-96d7-daf
 The original image was made by [Tiago Sousa](https://www.artstation.com/tiago-sousa).
 
 ### Effect breakdown
+<details>
+  <summary>Expand to view the effect breakdown</summary>
+
 The effect can be divided into three components:
 * The original image as the background (partially edited)
 * The rippling interactive water effect
 * Other screen effects (glow, lensflare, vignette, rain)
+
+https://github.com/Teragam/JFXShader/assets/67922585/f8dac884-5875-41b2-ac8a-4d9f5ca55a1a
 
 ### Interactive water effect
 This effect consists of two parts, the ripple simulation and applying the result to the image.
@@ -91,3 +96,4 @@ public class BackgroundForestShader extends OneSamplerEffect {
 Custom IEffectRenderer expose the internal rendering backend of JavaFX and are currently only supported with **non-modular** JavaFX applications.
 Unfortunately, the usage is not straightforward and the handling of texture resources can be troublesome.
 However, a better interface to ease the development of a custom shader pipeline is planned in a future version of JFXShader.
+</details>
