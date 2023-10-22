@@ -10,7 +10,7 @@ To fix this issue, it is necessary to open up the required modules to the JFXSha
 For convenience, the library provides the method `JFXShaderModule.setup()` which must be called **before using any of the libraries classes**.
 This will open the JavaFX graphics module up to the library. This is only necessary when using Java modules.
 
-## Internal NullPointerException when using custom Materials
+## Internal JavaFX NullPointerException when using ShaderMaterials
 Example Exception:
 ```
 java.lang.NullPointerException
