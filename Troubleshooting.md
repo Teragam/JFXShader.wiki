@@ -21,4 +21,4 @@ java.lang.NullPointerException
 ```
 This exception occurs when rendering a custom ShaderMaterial that is created after the Shape3D (Box, Sphere, Cylinder, MeshView) already rendered with the default PhongMaterial.
 The JFXShader library replaces internal JavaFX components when creating a custom ShaderMaterial. However, rendering custom ShaderMaterials does not work for Shape3D objects that are created before the replacement.
-The solution is to manually invoke the replacement with `MaterialController.setup3D()` before using any Shape3D objects.
+The solution is to manually invoke the replacement once with `MaterialController.setup3D()` before using any Shape3D objects.
