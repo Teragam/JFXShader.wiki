@@ -1,4 +1,4 @@
-# Basic example on how to use a custom EffectShader.
+# Creating a simple EffectShader.
 
 This example requires a JavaFX project and may have the following entry point:
 ```java
@@ -12,7 +12,7 @@ public final class EntryPoint {
 }
 ```
 
-The following example will be used to start a simple JavaFX application with a circle at the center.
+The following example will be used to start a simple JavaFX application with a white circle on a black background.
 Note that the custom effect gets applied on the *root* StackPane (The effect can be applied to any node).
 ```java
 public final class CustomShaderUsageExample extends Application {
@@ -125,7 +125,7 @@ precision mediump int;
 #define lowp
 #endif
 
-// Note: The vertex shader is handled by JavaFX and is not customizable.
+// Note: The vertex shader is handled by JavaFX and is not customizable for 2D effects.
 varying vec2 texCoord0; // The texture coordinate for the first texture sampler.
 
 uniform vec4 jsl_pixCoordOffset; // This offset will be set by JavaFX and may be discarded if not needed.
