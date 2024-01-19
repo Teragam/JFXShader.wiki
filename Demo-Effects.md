@@ -1,4 +1,3 @@
-# Demonstration
 On this page are some examples to show what kind of effects are possible using this library.
 
 ## Complex effect chaining
