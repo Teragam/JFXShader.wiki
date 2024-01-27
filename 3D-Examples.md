@@ -137,7 +137,7 @@ public class FresnelMaterialPeer extends ShaderMaterialPeer<FresnelMaterial> {
 
 }
 ```
-The shader source files and compiled DirectX shader files can be found in the [FresnelMaterial](../blob/develop/src/main/resources/de/teragam/jfxshader/samples/materials/fresnel) resource folder.
+The shader source files and compiled DirectX shader files can be found in the [FresnelMaterial](../blob/main/src/main/resources/de/teragam/jfxshader/samples/materials/fresnel) resource folder.
 JavaFX requires DirectX shaders to be compiled with the [FXC](https://learn.microsoft.com/en-us/windows/win32/direct3dtools/fxc) compiler.
 The following command can be used to compile pixel shaders into an .obj file:
 ```
