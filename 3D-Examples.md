@@ -7,7 +7,7 @@ This example requires a JavaFX project and may have the following entry point:
 public final class EntryPoint {
 
     public static void main(String[] args) {
-        // Only for modular JavaFX applications, ignore otherwise.
+        // Only for modular JavaFX applications, ignore otherwise. (See the troubleshooting section for more details)
         JFXShaderModule.setup();
         Application.launch(CustomShaderUsageExample.class, args);
     }
